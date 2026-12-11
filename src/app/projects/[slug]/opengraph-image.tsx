@@ -1,5 +1,5 @@
 import { ImageResponse } from "next/og";
-import { getProjectBySlug, portfolio } from "@/data/portfolio";
+import { getCaseStudyProjects, getProjectBySlug, portfolio } from "@/data/portfolio";
 
 export const alt = "Project Case Study";
 export const size = {
@@ -9,7 +9,7 @@ export const size = {
 export const contentType = "image/png";
 
 export function generateStaticParams() {
-  return portfolio.projects.map((project) => ({
+  return getCaseStudyProjects().map((project) => ({
     slug: project.slug,
   }));
 }

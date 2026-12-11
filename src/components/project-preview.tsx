@@ -172,6 +172,151 @@ function RlOverlaySchematic() {
   );
 }
 
+function PennyWiseSchematic() {
+  return (
+    <svg
+      viewBox="0 0 460 250"
+      className="h-full w-full"
+      fill="none"
+      aria-hidden="true"
+    >
+      <rect
+        x="14"
+        y="14"
+        width="432"
+        height="222"
+        rx="9"
+        fill="#0B0B0E"
+        stroke="#27272A"
+      />
+      <line x1="14" y1="42" x2="446" y2="42" stroke="#1F1F23" />
+
+      <circle cx="29" cy="28" r="2.5" fill="#3F3F46" />
+      <circle cx="39" cy="28" r="2.5" fill="#3F3F46" />
+      <circle cx="49" cy="28" r="2.5" fill="#3F3F46" />
+      <text x="64" y="31" fill="#A1A1AA" fontSize="9" fontFamily="monospace">
+        pennywise · mobile finance + AI pipeline
+      </text>
+
+      <rect
+        x="348"
+        y="20"
+        width="86"
+        height="16"
+        rx="4"
+        fill="#F59E0B"
+        fillOpacity="0.12"
+        stroke="#F59E0B"
+        strokeOpacity="0.4"
+      />
+      <circle cx="358" cy="28" r="2.5" fill="#F59E0B" />
+      <text x="366" y="31" fill="#FCD34D" fontSize="7.5" fontFamily="monospace">
+        IN PROGRESS
+      </text>
+
+      {/* Pipeline stages */}
+      <text x="28" y="62" fill="#52525B" fontSize="7.5" fontFamily="monospace">
+        BANK DATA
+      </text>
+      <text x="176" y="62" fill="#71717A" fontSize="7.5" fontFamily="monospace">
+        BACKEND &amp; AI
+      </text>
+      <text x="330" y="62" fill="#52525B" fontSize="7.5" fontFamily="monospace">
+        MOBILE APP
+      </text>
+
+      {/* Left: Plaid */}
+      <rect x="28" y="74" width="112" height="52" rx="5" fill="#111113" stroke="#27272A" />
+      <text x="38" y="92" fill="#FAFAFA" fontSize="8.5" fontFamily="monospace">
+        Plaid API
+      </text>
+      <text x="38" y="106" fill="#A1A1AA" fontSize="7.2" fontFamily="monospace">
+        Account &amp; Tx Sync
+      </text>
+      <text x="38" y="118" fill="#71717A" fontSize="7" fontFamily="monospace">
+        Categorized Feed
+      </text>
+
+      <rect x="28" y="136" width="112" height="50" rx="5" fill="#111113" stroke="#27272A" />
+      <text x="38" y="154" fill="#E4E4E7" fontSize="8.5" fontFamily="monospace">
+        Budget Rules
+      </text>
+      <text x="38" y="168" fill="#71717A" fontSize="7.2" fontFamily="monospace">
+        Monthly Caps
+      </text>
+      <text x="38" y="179" fill="#71717A" fontSize="7" fontFamily="monospace">
+        Spending Targets
+      </text>
+
+      {/* Arrows Left -> Center */}
+      <path d="M140 100H168" stroke="#52525B" strokeDasharray="2.5 2.5" />
+      <path d="M164 97L169 100L164 103" stroke="#71717A" />
+      <path d="M140 161H168" stroke="#52525B" strokeDasharray="2.5 2.5" />
+      <path d="M164 158L169 161L164 164" stroke="#71717A" />
+
+      {/* Center: Supabase + OpenRouter */}
+      <rect x="170" y="70" width="124" height="120" rx="6" fill="#141418" stroke="#52525B" />
+      <rect x="178" y="79" width="108" height="46" rx="4" fill="#0B0B0E" stroke="#3F3F46" />
+      <text x="186" y="95" fill="#FAFAFA" fontSize="8.2" fontFamily="monospace">
+        Supabase
+      </text>
+      <text x="186" y="107" fill="#A1A1AA" fontSize="7.2" fontFamily="monospace">
+        Postgres · Auth
+      </text>
+      <text x="186" y="118" fill="#71717A" fontSize="7" fontFamily="monospace">
+        Row-Level Security
+      </text>
+
+      <rect x="178" y="134" width="108" height="47" rx="4" fill="#0B0B0E" stroke="#3F3F46" />
+      <text x="186" y="150" fill="#FAFAFA" fontSize="8.2" fontFamily="monospace">
+        OpenRouter AI
+      </text>
+      <text x="186" y="162" fill="#A1A1AA" fontSize="7.2" fontFamily="monospace">
+        Monthly Summaries
+      </text>
+      <text x="186" y="173" fill="#6EE7B7" fontSize="7" fontFamily="monospace">
+        Structured Insights
+      </text>
+
+      {/* Arrows Center -> Right */}
+      <path d="M294 102H324" stroke="#52525B" strokeDasharray="2.5 2.5" />
+      <path d="M320 99L325 102L320 105" stroke="#71717A" />
+      <path d="M294 157H324" stroke="#52525B" strokeDasharray="2.5 2.5" />
+      <path d="M320 154L325 157L320 160" stroke="#71717A" />
+
+      {/* Right: Expo / React Native */}
+      <rect x="326" y="74" width="106" height="112" rx="6" fill="#111113" stroke="#3F3F46" />
+      <text x="336" y="92" fill="#FAFAFA" fontSize="8.5" fontFamily="monospace">
+        React Native
+      </text>
+      <text x="336" y="104" fill="#71717A" fontSize="7.2" fontFamily="monospace">
+        Expo · iOS/Android
+      </text>
+      <line x1="336" y1="114" x2="422" y2="114" stroke="#27272A" />
+      <rect x="336" y="122" width="86" height="14" rx="3" fill="#18181B" stroke="#27272A" />
+      <text x="342" y="132" fill="#D4D4D8" fontSize="7" fontFamily="monospace">
+        Budgets &amp; Alerts
+      </text>
+      <rect x="336" y="142" width="86" height="14" rx="3" fill="#18181B" stroke="#27272A" />
+      <text x="342" y="152" fill="#D4D4D8" fontSize="7" fontFamily="monospace">
+        Cashflow Trends
+      </text>
+      <rect x="336" y="162" width="86" height="14" rx="3" fill="#10B981" fillOpacity="0.12" stroke="#10B981" strokeOpacity="0.35" />
+      <text x="342" y="172" fill="#6EE7B7" fontSize="7" fontFamily="monospace">
+        AI Digest Card
+      </text>
+
+      <line x1="28" y1="204" x2="432" y2="204" stroke="#1F1F23" />
+      <text x="28" y="221" fill="#A1A1AA" fontSize="7.8" fontFamily="monospace">
+        PLAID · SUPABASE · OPENROUTER · COLLABORATIVE BUILD
+      </text>
+      <text x="352" y="221" fill="#71717A" fontSize="7.8" fontFamily="monospace">
+        PRIVATE REPO
+      </text>
+    </svg>
+  );
+}
+
 function SystemsSchematic() {
   return (
     <svg viewBox="0 0 460 250" className="h-full w-full" fill="none" aria-hidden="true">
@@ -239,6 +384,7 @@ function ApiSchematic() {
 
 const SCHEMATICS: Record<ProjectPreviewVariant, () => React.ReactElement> = {
   "rl-overlay": RlOverlaySchematic,
+  pennywise: PennyWiseSchematic,
   systems: SystemsSchematic,
   web: WebSchematic,
   api: ApiSchematic,

@@ -4,6 +4,7 @@ import { ArrowUpRightIcon } from "@/components/icons";
 
 const NAV_ITEMS = [
   { label: "Projects", href: "/#projects" },
+  { label: "AI", href: "/#ai" },
   ...(portfolio.experience.length > 0
     ? [{ label: "Experience", href: "/#experience" }]
     : []),

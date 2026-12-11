@@ -2,16 +2,21 @@
  * Single source of truth for Daniel Giagio's portfolio.
  *
  * How to grow this portfolio as you ship more work:
- * 1. Add new projects to `portfolio.projects` — when you have 2+ projects, the home page
- *    automatically transitions from the flagship spotlight layout to a responsive 2-column grid.
- * 2. When you land a co-op, internship, or SWE role, add entries to `portfolio.experience`
+ * 1. Add new projects to `portfolio.projects`. Standard cards automatically flow into a
+ *    responsive 2-column grid once there are 2+ non-interactive projects.
+ * 2. When an "in-progress" project ships, set `status: "shipped"`, add `liveUrl`/`repoUrl`,
+ *    and add `caseStudy` to automatically generate `/projects/[slug]`, its OG card, and sitemap entry.
+ * 3. When you land a co-op, internship, or SWE role, add entries to `portfolio.experience`
  *    and the Experience Timeline section will appear automatically above Education.
- * 3. Replace `public/resume.pdf` anytime you export a new version of your resume.
- * 4. Optional: set `NEXT_PUBLIC_SITE_URL` in Vercel if you later attach a custom domain
- *    (otherwise `VERCEL_PROJECT_PRODUCTION_URL` is resolved automatically on Vercel).
+ * 4. Replace `public/resume.pdf` anytime you export a new version of your resume.
  */
 
-export type ProjectPreviewVariant = "rl-overlay" | "systems" | "web" | "api";
+export type ProjectPreviewVariant =
+  | "rl-overlay"
+  | "pennywise"
+  | "systems"
+  | "web"
+  | "api";
 
 export interface ProjectMetric {
   label: string;
@@ -38,6 +43,7 @@ export interface Project {
   year: string;
   role: string;
   category: string;
+  status?: "shipped" | "in-progress";
   summary: string;
   stack: string[];
   liveUrl?: string;
@@ -49,7 +55,15 @@ export interface Project {
   /** Optional embedded live interactive preview rendered inside the home page card. */
   interactiveDemo?: "rl-overlay";
   metrics: ProjectMetric[];
-  caseStudy: ProjectCaseStudy;
+  /** Present for projects that have a dedicated `/projects/[slug]` deep-dive page. */
+  caseStudy?: ProjectCaseStudy;
+}
+
+export interface AiPillar {
+  index: string;
+  title: string;
+  description: string;
+  tags: string[];
 }
 
 export interface ExperienceItem {
@@ -111,6 +125,7 @@ export interface PortfolioData {
     };
   };
   projects: Project[];
+  aiPillars: AiPillar[];
   /** Add internships, co-ops, or SWE roles here to automatically render the Experience Timeline. */
   experience: ExperienceItem[];
   education: EducationItem[];
@@ -133,19 +148,20 @@ function resolveSiteUrl(): string {
 export const portfolio: PortfolioData = {
   site: {
     url: resolveSiteUrl(),
-    title: "Daniel Giagio — Software Engineering Student & Developer",
+    title: "Daniel Giagio — Systems, Full-Stack & Applied AI Developer",
     description:
-      "Computer Programming & Analysis student at Seneca Polytechnic building native Rust systems software and TypeScript/Next.js web applications.",
+      "Computer Programming & Analysis student at Seneca Polytechnic building native Rust systems software, full-stack web & mobile apps, and applied AI pipelines (local SLMs, RAG, and structured tool calling).",
     lastUpdated: "2026-12-11",
     copyrightYear: "2026",
   },
   profile: {
     name: "Daniel Giagio",
     monogram: "DG",
-    role: "Software Engineering Student · Systems & Full-Stack",
-    headline: "Building fast native systems software and modern full-stack web apps.",
+    role: "Software Engineering Student · Systems, Full-Stack & AI",
+    headline:
+      "Building native systems software, full-stack apps, and applied AI tools.",
     summary:
-      "Computer Programming & Analysis student at Seneca Polytechnic (Class of 2027) based in Toronto. I work across Rust, C++, Python, and TypeScript/Next.js — focused on event-driven architecture, clean UI engineering, and reliable end-to-end delivery.",
+      "Computer Programming & Analysis student at Seneca Polytechnic (Class of 2027) based in Toronto. I work across Rust, TypeScript, Python, and C++ — shipping event-driven desktop systems, cross-platform mobile & web products, and practical AI engineering pipelines.",
     location: "Toronto, Canada · Remote & Hybrid",
     availability: {
       active: true,
@@ -168,6 +184,7 @@ export const portfolio: PortfolioData = {
       year: "2026",
       role: "Creator & Sole Developer",
       category: "Systems · Desktop & Full-Stack",
+      status: "shipped",
       summary:
         "Strictly external 5-crate Rust Windows application using Win32 event hooks, localhost TCP telemetry framing, and authenticated PsyNet WebSocket replay syncing — paired with an interactive Next.js web showcase.",
       stack: [
@@ -233,6 +250,56 @@ export const portfolio: PortfolioData = {
         ],
       },
     },
+    {
+      slug: "pennywise",
+      title: "PennyWise",
+      tagline:
+        "Cross-platform AI personal finance app with Plaid bank syncing, budgeting workflows, and OpenRouter spending summaries.",
+      year: "2026",
+      role: "Creator & Collaborator Lead",
+      category: "Full-Stack Mobile · Applied AI",
+      status: "in-progress",
+      summary:
+        "Collaborative full-stack mobile product combining Plaid bank integration, structured budgeting workflows, Supabase auth & relational storage, and AI-generated monthly spending summaries via OpenRouter.",
+      stack: [
+        "React Native",
+        "Expo",
+        "TypeScript",
+        "Supabase",
+        "Plaid",
+        "OpenRouter",
+        "SQL",
+      ],
+      previewVariant: "pennywise",
+      metrics: [
+        { label: "Platform", value: "iOS & Android" },
+        { label: "Bank Data", value: "Plaid Sync" },
+        { label: "AI Insights", value: "OpenRouter" },
+      ],
+    },
+  ],
+  aiPillars: [
+    {
+      index: "01",
+      title: "Local & On-Device SLMs",
+      description:
+        "Running and tuning local Small Language Models with Ollama and quantization to trade off inference latency, VRAM/memory budgets, and data privacy.",
+      tags: ["Ollama", "Quantization", "Local SLMs"],
+    },
+    {
+      index: "02",
+      title: "RAG & Retrieval Pipelines",
+      description:
+        "Building retrieval-augmented generation workflows using ChromaDB, semantic vector search, and reranking to ground model answers in accurate domain context.",
+      tags: ["ChromaDB", "Vector Search", "Reranking"],
+    },
+    {
+      index: "03",
+      title: "Tool Calling & Structured Outputs",
+      description:
+        "Designing dependable LLM application boundaries with function/tool calling, Zod schema-validated structured outputs, and multi-model routing via OpenRouter.",
+      tags: ["Tool Calling", "Zod", "OpenRouter"],
+    },
   ],
   experience: [],
   education: [
@@ -264,44 +331,82 @@ export const portfolio: PortfolioData = {
   ],
   skillGroups: [
     {
-      category: "Languages",
-      items: ["Rust", "TypeScript", "JavaScript", "C++", "Python", "SQL", "HTML / CSS"],
-    },
-    {
-      category: "Frontend & UI",
-      items: ["React", "Next.js", "Tailwind CSS", "egui / eframe"],
-    },
-    {
-      category: "Systems & Backend",
+      category: "AI Engineering",
       items: [
+        "Local SLMs (Ollama)",
+        "Quantization",
+        "RAG Pipelines",
+        "ChromaDB",
+        "Vector Search & Reranking",
+        "LLM Tool Calling",
+        "Structured Outputs (Zod)",
+        "OpenRouter",
+      ],
+    },
+    {
+      category: "Languages",
+      items: [
+        "Rust",
+        "TypeScript",
+        "Python",
+        "C++",
+        "SQL",
+        "JavaScript",
+        "Swift",
+        "Kotlin",
+      ],
+    },
+    {
+      category: "Web & Mobile",
+      items: [
+        "React",
+        "Next.js",
+        "React Native",
+        "Expo",
+        "Tailwind CSS",
+        "egui / eframe",
+      ],
+    },
+    {
+      category: "Backend & Cloud",
+      items: [
+        "Supabase",
+        "AWS",
+        "Docker",
         "Tokio (Async Rust)",
         "Win32 API",
         "TCP & WebSockets",
         "REST & OAuth",
-        "OOP Principles",
       ],
     },
     {
-      category: "Tooling & Deployment",
-      items: ["Git", "GitHub Actions", "Vercel", "Cargo & Clippy"],
+      category: "Tooling & Testing",
+      items: ["Git", "GitHub Actions", "Vercel", "Hurl", "Cargo & Clippy"],
     },
   ],
 };
 
+export function getCaseStudyProjects(): Project[] {
+  return portfolio.projects.filter((project) => Boolean(project.caseStudy));
+}
+
 export function getProjectBySlug(slug: string): Project | undefined {
-  return portfolio.projects.find((project) => project.slug === slug);
+  return portfolio.projects.find(
+    (project) => project.slug === slug && Boolean(project.caseStudy)
+  );
 }
 
 export function getAdjacentProjects(slug: string): {
   previous: Project | null;
   next: Project | null;
 } {
-  const index = portfolio.projects.findIndex((project) => project.slug === slug);
+  const caseStudies = getCaseStudyProjects();
+  const index = caseStudies.findIndex((project) => project.slug === slug);
   if (index === -1) {
     return { previous: null, next: null };
   }
   return {
-    previous: index > 0 ? portfolio.projects[index - 1] : null,
-    next: index < portfolio.projects.length - 1 ? portfolio.projects[index + 1] : null,
+    previous: index > 0 ? caseStudies[index - 1] : null,
+    next: index < caseStudies.length - 1 ? caseStudies[index + 1] : null,
   };
 }

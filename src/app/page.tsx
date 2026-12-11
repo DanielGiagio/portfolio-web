@@ -38,15 +38,24 @@ function formatSectionIndex(index: number): string {
 }
 
 export default function HomePage() {
-  const { profile, projects, experience, education, credentials, skillGroups } =
-    portfolio;
+  const {
+    profile,
+    projects,
+    aiPillars,
+    experience,
+    education,
+    credentials,
+    skillGroups,
+  } = portfolio;
   const personJsonLd = buildPersonJsonLd();
 
   const hasExperience = experience.length > 0;
-  const isSingleProject = projects.length === 1;
+  const interactiveProjects = projects.filter((p) => Boolean(p.interactiveDemo));
+  const standardProjects = projects.filter((p) => !p.interactiveDemo);
 
   let sectionCounter = 1;
   const projectsIndex = formatSectionIndex(sectionCounter++);
+  const aiIndex = formatSectionIndex(sectionCounter++);
   const experienceIndex = hasExperience
     ? formatSectionIndex(sectionCounter++)
     : null;
@@ -136,7 +145,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Selected Projects — scales automatically from flagship spotlight (1 project) to 2-column grid (2+ projects) */}
+        {/* Selected Projects */}
         <section
           id="projects"
           aria-labelledby="projects-heading"
@@ -150,47 +159,76 @@ export default function HomePage() {
               {projectsIndex} / Selected Projects
             </h2>
             <p className="text-xs text-zinc-500">
-              Select a project for architecture &amp; engineering trade-offs
+              Try the interactive HUD or inspect architecture &amp; trade-offs
             </p>
           </div>
 
-          {isSingleProject ? (
-            <div className="mt-6 space-y-3">
-              <ProjectCard project={projects[0]} featured />
+          <div className="mt-6 space-y-4">
+            {interactiveProjects.map((project) => (
+              <ProjectCard key={project.slug} project={project} featured />
+            ))}
 
-              <div className="flex flex-col gap-2 rounded-xl border border-dashed border-white/[0.09] bg-[#0C0C0E] px-4 py-3 text-xs sm:flex-row sm:items-center sm:justify-between">
-                <div className="flex items-center gap-2.5 text-zinc-400">
-                  <span className="h-1.5 w-1.5 rounded-full bg-zinc-500" />
-                  <span>
-                    More projects currently in progress — new builds land here as they ship.
-                  </span>
-                </div>
-                <a
-                  href={profile.socials.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group inline-flex shrink-0 items-center gap-1 font-mono text-[11px] text-zinc-300 transition-colors hover:text-white focus-visible:outline-none focus-visible:underline"
-                >
-                  <span>Follow on GitHub</span>
-                  <ArrowUpRightIcon className="h-3 w-3 text-zinc-500 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </a>
+            {standardProjects.length === 1 ? (
+              <ProjectCard project={standardProjects[0]} featured />
+            ) : standardProjects.length > 1 ? (
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                {standardProjects.map((project) => (
+                  <ProjectCard key={project.slug} project={project} />
+                ))}
               </div>
-            </div>
-          ) : (
-            <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
-              {projects.map((project) => (
-                <div
-                  key={project.slug}
-                  className={project.interactiveDemo ? "sm:col-span-2" : ""}
-                >
-                  <ProjectCard project={project} />
-                </div>
-              ))}
-            </div>
-          )}
+            ) : null}
+          </div>
         </section>
 
-        {/* Optional Experience Timeline — renders automatically when entries are added to portfolio.experience */}
+        {/* AI Engineering Focus */}
+        <section
+          id="ai"
+          aria-labelledby="ai-heading"
+          className="animate-fade-up delay-2 scroll-mt-20 border-t border-white/[0.06] py-14"
+        >
+          <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+            <h2
+              id="ai-heading"
+              className="font-mono text-xs font-medium tracking-wider text-zinc-400 uppercase"
+            >
+              {aiIndex} / AI Engineering Focus
+            </h2>
+            <p className="text-xs text-zinc-500">
+              Practical LLM architecture, retrieval, and local inference
+            </p>
+          </div>
+
+          <div className="mt-6 grid grid-cols-1 gap-3.5 md:grid-cols-3">
+            {aiPillars.map((pillar) => (
+              <div
+                key={pillar.title}
+                className="flex flex-col rounded-xl border border-white/[0.08] bg-[#111113] p-5 transition-colors duration-150 hover:border-white/[0.16]"
+              >
+                <span className="font-mono text-[11px] text-zinc-500">
+                  {pillar.index}
+                </span>
+                <h3 className="mt-2 text-[15px] font-medium tracking-tight text-zinc-100">
+                  {pillar.title}
+                </h3>
+                <p className="mt-2 flex-1 text-xs leading-relaxed text-zinc-400">
+                  {pillar.description}
+                </p>
+                <ul className="mt-4 flex flex-wrap gap-1.5 border-t border-white/[0.06] pt-3.5">
+                  {pillar.tags.map((tag) => (
+                    <li
+                      key={tag}
+                      className="rounded-md border border-white/[0.07] bg-[#09090B]/80 px-2 py-0.5 font-mono text-[10.5px] text-zinc-300"
+                    >
+                      {tag}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Optional Experience Timeline */}
         {hasExperience && experienceIndex ? (
           <section
             id="experience"
@@ -292,7 +330,7 @@ export default function HomePage() {
         <section
           id="education"
           aria-labelledby="education-heading"
-          className="animate-fade-up delay-2 scroll-mt-20 border-t border-white/[0.06] py-14"
+          className="animate-fade-up delay-3 scroll-mt-20 border-t border-white/[0.06] py-14"
         >
           <div className="flex items-baseline justify-between gap-4">
             <h2
@@ -456,8 +494,9 @@ export default function HomePage() {
             </p>
             <p className="mt-2 max-w-xl text-sm leading-relaxed text-zinc-400">
               I&apos;m actively looking for Software Engineering Co-op,
-              Internship, and upcoming New-Grad roles (Toronto / Remote). Email
-              is the quickest way to reach me.
+              Internship, and upcoming New-Grad roles across full-stack,
+              systems, and applied AI (Toronto / Remote). Email is the quickest
+              way to reach me.
             </p>
 
             <div className="mt-6 flex flex-wrap items-center gap-2.5">

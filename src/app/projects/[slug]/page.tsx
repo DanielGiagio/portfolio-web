@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
   getAdjacentProjects,
+  getCaseStudyProjects,
   getProjectBySlug,
   portfolio,
 } from "@/data/portfolio";
@@ -17,7 +18,7 @@ import {
 } from "@/components/icons";
 
 export function generateStaticParams() {
-  return portfolio.projects.map((project) => ({
+  return getCaseStudyProjects().map((project) => ({
     slug: project.slug,
   }));
 }
@@ -60,10 +61,11 @@ export default async function ProjectDetailPage({
   const { slug } = await params;
   const project = getProjectBySlug(slug);
 
-  if (!project) {
+  if (!project || !project.caseStudy) {
     notFound();
   }
 
+  const { caseStudy } = project;
   const { previous, next } = getAdjacentProjects(project.slug);
   const hasAdjacentProjects = Boolean(previous || next);
 
@@ -168,7 +170,7 @@ export default async function ProjectDetailPage({
               01 / The Problem
             </h2>
             <p className="mt-3 text-[15px] leading-relaxed text-zinc-300">
-              {project.caseStudy.problem}
+              {caseStudy.problem}
             </p>
           </section>
 
@@ -178,7 +180,7 @@ export default async function ProjectDetailPage({
               02 / Architecture &amp; System Design
             </h2>
             <p className="mt-3 text-[15px] leading-relaxed text-zinc-300">
-              {project.caseStudy.architecture}
+              {caseStudy.architecture}
             </p>
 
             <div className="mt-5 rounded-xl border border-white/[0.08] bg-[#111113] p-5">
@@ -186,7 +188,7 @@ export default async function ProjectDetailPage({
                 Core Components
               </p>
               <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-zinc-300">
-                {project.caseStudy.architectureHighlights.map((item) => (
+                {caseStudy.architectureHighlights.map((item) => (
                   <li key={item} className="flex gap-2.5">
                     <span
                       aria-hidden="true"
@@ -205,7 +207,7 @@ export default async function ProjectDetailPage({
               03 / Key Technical Decisions
             </h2>
             <div className="mt-4 space-y-3">
-              {project.caseStudy.decisions.map((decision) => (
+              {caseStudy.decisions.map((decision) => (
                 <div
                   key={decision.title}
                   className="rounded-xl border border-white/[0.08] bg-[#111113] p-5"
@@ -227,7 +229,7 @@ export default async function ProjectDetailPage({
               04 / Outcomes &amp; Impact
             </h2>
             <ul className="mt-4 space-y-2.5 text-[15px] leading-relaxed text-zinc-300">
-              {project.caseStudy.outcomes.map((outcome) => (
+              {caseStudy.outcomes.map((outcome) => (
                 <li key={outcome} className="flex gap-3">
                   <span
                     aria-hidden="true"

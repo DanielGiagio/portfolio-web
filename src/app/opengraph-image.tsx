@@ -11,8 +11,9 @@ export const contentType = "image/png";
 export default function OpenGraphImage() {
   const { profile, site, skillGroups } = portfolio;
   const featuredSkills: string[] = [];
-  for (let i = 0; featuredSkills.length < 6 && i < 3; i++) {
-    for (const group of skillGroups) {
+  const primaryGroups = skillGroups.slice(0, 4);
+  for (let i = 0; featuredSkills.length < 6 && i < 2; i++) {
+    for (const group of primaryGroups) {
       const item = group.items[i];
       if (item && featuredSkills.length < 6) {
         featuredSkills.push(item.replace(/\s*\([^)]*\)$/, ""));
