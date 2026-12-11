@@ -341,7 +341,7 @@ export function RlOverlayHudSandbox() {
               <div className="flex w-[132px] shrink-0 flex-col border-r border-[#263248] bg-[#0C111A] p-2.5 sm:w-[156px] sm:p-3">
                 <div className="flex items-center gap-2">
                   <Image
-                    src="/images/rl-overlay-icon.png"
+                    src="/images/rl-overlay-icon.svg"
                     alt="Deenoh's RL Overlay icon"
                     width={26}
                     height={26}
