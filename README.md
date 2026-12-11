@@ -1,36 +1,38 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Daniel Giagio — Portfolio
 
-## Getting Started
+Dark-only obsidian monochrome portfolio built with **Next.js (App Router)**, **TypeScript**, and **Tailwind CSS**, ready for zero-config deployment on **Vercel**.
 
-First, run the development server:
+## Highlights
+
+- **Obsidian Monochrome Theme**: Near-black canvas (`#09090B`), `#111113` surfaces, crisp `1px` hairline borders, Geist Sans + Geist Mono typography, and a restrained emerald availability indicator.
+- **Scalable Single-File Content Model**: Edit projects, education, experience, and skills in [`src/data/portfolio.ts`](src/data/portfolio.ts):
+  - Adding a second project automatically transitions the home page from the full-width flagship showcase into a 2-column grid and enables Previous/Next navigation on `/projects/[slug]`.
+  - Adding entries to `portfolio.experience` automatically renders the Experience Timeline section and adds `Experience` to the top nav.
+- **Project Deep-Dives & Custom SVG Schematics**: Dedicated `/projects/[slug]` pages with metrics, architectural breakdown, key technical decisions, and outcomes (currently featuring **Deenoh's RL Overlay** with links to its live Vercel demo & video and GitHub repo).
+- **SEO & Dynamic Social Cards**: Auto-generated OpenGraph PNGs for Home (`/opengraph-image`) and every project (`/projects/[slug]/opengraph-image`), plus `sitemap.xml`, `robots.txt`, canonical metadata, and JSON-LD `Person` schema.
+- **ATS-Friendly Resume PDF**: Served directly at [`public/resume.pdf`](public/resume.pdf).
+
+## Updating Content Later
+
+1. **Add new projects**: Append an entry to `portfolio.projects` in [`src/data/portfolio.ts`](src/data/portfolio.ts). Use `previewVariant` (`"rl-overlay" | "systems" | "web" | "api"`) or set `previewImage: "/images/your-screenshot.png"` for a static image.
+2. **Add work / co-op experience**: Append an entry to `portfolio.experience` in [`src/data/portfolio.ts`](src/data/portfolio.ts).
+3. **Update your resume**: Replace `public/resume.pdf` whenever you update your resume.
+4. **Custom domain (optional)**: Set `NEXT_PUBLIC_SITE_URL` in Vercel **Project Settings → Environment Variables** if you attach a custom domain later (otherwise Vercel resolves `VERCEL_PROJECT_PRODUCTION_URL` automatically).
+
+## Local Development & Verification
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+```bash
+npm run lint
+npx tsc --noEmit
+npm run build
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Deploying to Vercel
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Push this repository to GitHub (e.g., `DanielGiagio/portfolio-web`).
+2. Import the repo at [vercel.com/new](https://vercel.com/new) — Next.js is detected automatically with zero extra config.

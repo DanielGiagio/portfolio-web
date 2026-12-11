@@ -1,0 +1,392 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R /F3 6 0 R >> >> /Contents 7 0 R /Annots [8 0 R 9 0 R 10 0 R 11 0 R 12 0 R] >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Oblique >>
+endobj
+7 0 obj
+<< /Length 5862 >>
+stream
+0.05 0.05 0.05 rg
+BT
+/F2 20 Tf
+230.93 748.00 Td
+(DANIEL GIAGIO) Tj
+ET
+0.22 0.22 0.22 rg
+BT
+/F1 9.5 Tf
+199.17 730.00 Td
+(Toronto, ON  |  647-901-2989  |  daniel@giagio.com) Tj
+ET
+0.22 0.22 0.22 rg
+BT
+/F1 9.2 Tf
+136.21 717.00 Td
+(github.com/DanielGiagio  |  linkedin.com/in/danielgiagio  |  danielgiagio.vercel.app) Tj
+ET
+0.06 0.06 0.06 rg
+BT
+/F2 10.5 Tf
+48.00 697.00 Td
+(SUMMARY) Tj
+ET
+0.2 0.2 0.2 RG
+0.7 w
+48 693.00 m 564 693.00 l S
+0.16 0.16 0.16 rg
+BT
+/F1 9.5 Tf
+48.00 679.00 Td
+(Computer Programming & Analysis student at Seneca Polytechnic \(Class of 2027\) building native Rust systems) Tj
+ET
+0.16 0.16 0.16 rg
+BT
+/F1 9.5 Tf
+48.00 666.00 Td
+(software and TypeScript/Next.js web applications. Focused on event-driven architecture, low-overhead UI engineering,) Tj
+ET
+0.16 0.16 0.16 rg
+BT
+/F1 9.5 Tf
+48.00 653.00 Td
+(and reliable end-to-end delivery.) Tj
+ET
+0.06 0.06 0.06 rg
+BT
+/F2 10.5 Tf
+48.00 620.00 Td
+(EDUCATION) Tj
+ET
+0.2 0.2 0.2 RG
+0.7 w
+48 616.00 m 564 616.00 l S
+0.06 0.06 0.06 rg
+BT
+/F2 10.2 Tf
+48.00 602.00 Td
+(Seneca Polytechnic) Tj
+ET
+0.25 0.25 0.25 rg
+BT
+/F1 9.5 Tf
+512.41 602.00 Td
+(Toronto, ON) Tj
+ET
+0.16 0.16 0.16 rg
+BT
+/F3 9.5 Tf
+48.00 589.00 Td
+(Advanced Diploma, Computer Programming & Analysis \(Co-op\)) Tj
+ET
+0.25 0.25 0.25 rg
+BT
+/F3 9.5 Tf
+471.19 589.00 Td
+(2023 - Expected 2027) Tj
+ET
+0.2 0.2 0.2 rg
+BT
+/F1 9.2 Tf
+48.00 575.00 Td
+(Relevant Coursework: Web Programming for Apps & Services, Object-Oriented Programming \(C++\), Advanced Database) Tj
+ET
+0.2 0.2 0.2 rg
+BT
+/F1 9.2 Tf
+48.00 562.50 Td
+(Services, IT Project Management, Business Communication) Tj
+ET
+0.06 0.06 0.06 rg
+BT
+/F2 10.5 Tf
+48.00 530.00 Td
+(TECHNICAL PROJECTS) Tj
+ET
+0.2 0.2 0.2 RG
+0.7 w
+48 526.00 m 564 526.00 l S
+0.06 0.06 0.06 rg
+BT
+/F2 10.2 Tf
+48.00 512.00 Td
+(Deenoh's RL Overlay) Tj
+ET
+0.26 0.26 0.26 rg
+BT
+/F3 9.2 Tf
+150.28 512.00 Td
+(  |  Rust, Tokio, Win32 API, egui, TypeScript, Next.js, GitHub Actions) Tj
+ET
+0.25 0.25 0.25 rg
+BT
+/F1 9.5 Tf
+543.48 512.00 Td
+(2026) Tj
+ET
+0.28 0.28 0.28 rg
+BT
+/F1 8.8 Tf
+48.00 499.00 Td
+(github.com/DanielGiagio/rl-overlay  |  deenohs-rl-overlay.vercel.app) Tj
+ET
+0.16 0.16 0.16 rg
+BT
+/F2 9.3 Tf
+50.00 484.00 Td
+(-) Tj
+ET
+0.14 0.14 0.14 rg
+BT
+/F1 9.3 Tf
+60.00 484.00 Td
+(Architected a strictly external 5-crate Rust Windows application \(rl-core, rl-win32, rl-stats, rl-psynet, deenohs-overlay\)) Tj
+ET
+0.14 0.14 0.14 rg
+BT
+/F1 9.3 Tf
+60.00 471.40 Td
+(delivering an in-game session HUD and automatic replay saver with zero DLL injection, zero DirectX hooks, and 100%) Tj
+ET
+0.14 0.14 0.14 rg
+BT
+/F1 9.3 Tf
+60.00 458.80 Td
+(Easy Anti-Cheat safety.) Tj
+ET
+0.16 0.16 0.16 rg
+BT
+/F2 9.3 Tf
+50.00 443.70 Td
+(-) Tj
+ET
+0.14 0.14 0.14 rg
+BT
+/F1 9.3 Tf
+60.00 443.70 Td
+(Achieved 0% idle CPU/GPU utilization by replacing polling loops with out-of-context Win32 SetWinEventHook listeners,) Tj
+ET
+0.14 0.14 0.14 rg
+BT
+/F1 9.3 Tf
+60.00 431.10 Td
+(direct WS_EX_LAYERED and WS_EX_NOACTIVATE click-through window management, and strictly event-driven egui) Tj
+ET
+0.14 0.14 0.14 rg
+BT
+/F1 9.3 Tf
+60.00 418.50 Td
+(repaints.) Tj
+ET
+0.16 0.16 0.16 rg
+BT
+/F2 9.3 Tf
+50.00 403.40 Td
+(-) Tj
+ET
+0.14 0.14 0.14 rg
+BT
+/F1 9.3 Tf
+60.00 403.40 Td
+(Implemented an async Tokio TCP client with a 2 MB-capped streaming JSON frame splitter \(TAStatsAPI\) and a) Tj
+ET
+0.14 0.14 0.14 rg
+BT
+/F1 9.3 Tf
+60.00 390.80 Td
+(patch-resilient Epic EOS OAuth + HMAC-SHA256 PsyNet WebSocket client featuring UTF-16LE CRC-32 BuildID) Tj
+ET
+0.14 0.14 0.14 rg
+BT
+/F1 9.3 Tf
+60.00 378.20 Td
+(discovery and atomic .part -> .replay disk writes.) Tj
+ET
+0.16 0.16 0.16 rg
+BT
+/F2 9.3 Tf
+50.00 363.10 Td
+(-) Tj
+ET
+0.14 0.14 0.14 rg
+BT
+/F1 9.3 Tf
+60.00 363.10 Td
+(Hardened OS, network, and filesystem boundaries by eliminating cmd.exe via allowlisted ShellExecuteW launchers,) Tj
+ET
+0.14 0.14 0.14 rg
+BT
+/F1 9.3 Tf
+60.00 350.50 Td
+(enforcing wss://*.psynet.gg transport and 16 MB download caps, sanitizing Windows reserved paths, and guarding) Tj
+ET
+0.14 0.14 0.14 rg
+BT
+/F1 9.3 Tf
+60.00 337.90 Td
+(single-instance execution via a Win32 mutex.) Tj
+ET
+0.16 0.16 0.16 rg
+BT
+/F2 9.3 Tf
+50.00 322.80 Td
+(-) Tj
+ET
+0.14 0.14 0.14 rg
+BT
+/F1 9.3 Tf
+60.00 322.80 Td
+(Shipped automated standalone Windows releases \(Deenohs_Overlay.exe\) via GitHub Actions CI alongside a) Tj
+ET
+0.14 0.14 0.14 rg
+BT
+/F1 9.3 Tf
+60.00 310.20 Td
+(Next.js/TypeScript interactive F2 browser sandbox and demo showcase on Vercel, verified with cargo clippy \(-D) Tj
+ET
+0.14 0.14 0.14 rg
+BT
+/F1 9.3 Tf
+60.00 297.60 Td
+(warnings\) and unit tests.) Tj
+ET
+0.06 0.06 0.06 rg
+BT
+/F2 10.5 Tf
+48.00 262.50 Td
+(TECHNICAL SKILLS) Tj
+ET
+0.2 0.2 0.2 RG
+0.7 w
+48 258.50 m 564 258.50 l S
+0.08 0.08 0.08 rg
+BT
+/F2 9.4 Tf
+48.00 244.50 Td
+(Languages: ) Tj
+ET
+0.16 0.16 0.16 rg
+BT
+/F1 9.4 Tf
+106.78 244.50 Td
+(Rust, TypeScript, JavaScript, C++, Python, SQL, HTML/CSS) Tj
+ET
+0.08 0.08 0.08 rg
+BT
+/F2 9.4 Tf
+48.00 231.50 Td
+(Frontend & UI: ) Tj
+ET
+0.16 0.16 0.16 rg
+BT
+/F1 9.4 Tf
+117.93 231.50 Td
+(React, Next.js, Tailwind CSS, egui / eframe) Tj
+ET
+0.08 0.08 0.08 rg
+BT
+/F2 9.4 Tf
+48.00 218.50 Td
+(Systems & Backend: ) Tj
+ET
+0.16 0.16 0.16 rg
+BT
+/F1 9.4 Tf
+146.46 218.50 Td
+(Tokio \(Async Rust\), Win32 API, TCP & WebSockets, REST & OAuth, Object-Oriented Programming) Tj
+ET
+0.08 0.08 0.08 rg
+BT
+/F2 9.4 Tf
+48.00 205.50 Td
+(Tools & Platforms: ) Tj
+ET
+0.16 0.16 0.16 rg
+BT
+/F1 9.4 Tf
+137.57 205.50 Td
+(Git, GitHub Actions, Vercel, Cargo & Clippy) Tj
+ET
+0.06 0.06 0.06 rg
+BT
+/F2 10.5 Tf
+48.00 172.50 Td
+(ADDITIONAL INFORMATION) Tj
+ET
+0.2 0.2 0.2 RG
+0.7 w
+48 168.50 m 564 168.50 l S
+0.08 0.08 0.08 rg
+BT
+/F2 9.4 Tf
+48.00 154.50 Td
+(Languages: ) Tj
+ET
+0.16 0.16 0.16 rg
+BT
+/F1 9.4 Tf
+106.78 154.50 Td
+(English \(Fluent\), Brazilian Portuguese \(Fluent\)) Tj
+ET
+0.08 0.08 0.08 rg
+BT
+/F2 9.4 Tf
+48.00 141.00 Td
+(Certifications: ) Tj
+ET
+0.16 0.16 0.16 rg
+BT
+/F1 9.4 Tf
+118.23 141.00 Td
+(AODA Training Certification, OSG \(2025\)) Tj
+ET
+endstream
+endobj
+8 0 obj
+<< /Type /Annot /Subtype /Link /Rect [136.21 715.00 237.60 727.00] /Border [0 0 0] /A << /Type /Action /S /URI /URI (https://github.com/DanielGiagio) >> >>
+endobj
+9 0 obj
+<< /Type /Annot /Subtype /Link /Rect [250.48 715.00 367.13 727.00] /Border [0 0 0] /A << /Type /Action /S /URI /URI (https://www.linkedin.com/in/danielgiagio/) >> >>
+endobj
+10 0 obj
+<< /Type /Annot /Subtype /Link /Rect [380.01 715.00 475.79 727.00] /Border [0 0 0] /A << /Type /Action /S /URI /URI (https://danielgiagio.vercel.app) >> >>
+endobj
+11 0 obj
+<< /Type /Annot /Subtype /Link /Rect [48.00 497.00 185.98 509.00] /Border [0 0 0] /A << /Type /Action /S /URI /URI (https://github.com/DanielGiagio/rl-overlay) >> >>
+endobj
+12 0 obj
+<< /Type /Annot /Subtype /Link /Rect [198.30 497.00 316.31 509.00] /Border [0 0 0] /A << /Type /Action /S /URI /URI (https://deenohs-rl-overlay.vercel.app) >> >>
+endobj
+xref
+0 13
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000304 00000 n 
+0000000374 00000 n 
+0000000449 00000 n 
+0000000527 00000 n 
+0000006440 00000 n 
+0000006611 00000 n 
+0000006792 00000 n 
+0000006964 00000 n 
+0000007146 00000 n 
+trailer
+<< /Size 13 /Root 1 0 R >>
+startxref
+7324
+%%EOF
